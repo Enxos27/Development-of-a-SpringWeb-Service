@@ -20,6 +20,6 @@ public class Viaggio {
     private String destinazione;
     private LocalDate data;
 
-    // false = In programma, true = Completato
-    private boolean isCompletato = false;
+    // indica lo stato del progetto: "completato, programmato, rimandato, cancellato"
+    private String stato;
 }

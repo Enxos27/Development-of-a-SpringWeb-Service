@@ -23,7 +23,7 @@ public class ViaggioService {
         Viaggio nuovo = new Viaggio();
         nuovo.setDestinazione(body.destinazione());
         nuovo.setData(body.data());
-        nuovo.setCompletato(false); // Nasce sempre come "In programma"
+        nuovo.setStato("IN_PROGRAMMA"); // Nasce sempre come "In programma"
         return viaggioRepo.save(nuovo);
     }
 
@@ -47,10 +47,17 @@ public class ViaggioService {
     }
 
     // 5. Cambio stato (PATCH)
-    public Viaggio toggleStato(long id) {
+//    public Viaggio toggleStato(long id) {
+//        Viaggio found = this.findById(id);
+//        // Se è true diventa false, se è false diventa true
+//        found.setCompletato(!found.isCompletato());
+//        return viaggioRepo.save(found);
+//    }
+
+    // 5. Cambio stato (PATCH)
+    public Viaggio toggleStato(long id, String stato) {
         Viaggio found = this.findById(id);
-        // Se è true diventa false, se è false diventa true
-        found.setCompletato(!found.isCompletato());
+        found.setStato(stato);
         return viaggioRepo.save(found);
     }
 

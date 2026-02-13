@@ -59,9 +59,9 @@ public class ViaggioController {
     }
 
     // 5. Cambio stato (PATCH) - Es. Da "In programma" a "Completato"
-    @PatchMapping("/{id}/stato")
-    public Viaggio toggleStato(@PathVariable long id) {
-        return viaggioService.toggleStato(id);
+    @PatchMapping("/{id}/{stato}")
+    public Viaggio toggleStato(@PathVariable long id, @PathVariable String stato) {
+        return viaggioService.toggleStato(id, stato);
     }
 
     // 6. Cancello un viaggio
